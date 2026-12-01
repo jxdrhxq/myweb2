@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今汐大人 · 疾风档案</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #0b0e14, #05070c);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+      padding: 1.5rem;
+      color: #e9edf5;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ===== 主卡片 ===== */
+    .card {
+      max-width: 1150px;
+      width: 100%;
+      min-height: 640px;
+      background: rgba(15, 22, 32, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      border-radius: 2.8rem;
+      padding: 2.6rem 2.8rem;
+      box-shadow: 0 40px 70px -20px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 255, 255, 0.1) inset;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 2.8rem;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0, 255, 255, 0.02) 0px, rgba(0, 255, 255, 0.02) 2px, transparent 2px, transparent 6px);
+      opacity: 0.5;
+      z-index: 0;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== 顶部导航 ===== */
+    .page-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(8, 14, 20, 0.8);
+      border: 1px solid #1e2f3e;
+      color: #8fa5bc;
+      border-radius: 40px;
+      padding: 0.45rem 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-btn:hover {
+      border-color: #2affd0;
+      color: #d0f5ff;
+    }
+
+    .nav-btn.active {
+      background: rgba(42, 255, 208, 0.15);
+      border-color: #2affd0;
+      color: #2affd0;
+      box-shadow: 0 0 18px rgba(42, 255, 208, 0.2);
+    }
+
+    .nav-btn.game-tab {
+      border-color: #ff7eb3;
+      color: #ffb0d0;
+    }
+    .nav-btn.game-tab.active {
+      background: rgba(255, 126, 179, 0.15);
+      border-color: #ff7eb3;
+      color: #ff7eb3;
+      box-shadow: 0 0 18px rgba(255, 126, 179, 0.3);
+    }
+
+    /* ===== 页面容器 ===== */
+    .pages-container {
+      flex: 1;
+      position: relative;
+    }
+
+    .page {
+      display: none;
+      animation: pageFade 0.4s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ===== 头部通用 ===== */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.8rem;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e2b3c, #0e141c);
+      border: 2px solid #2affd0;
+      box-shadow: 0 0 22px rgba(42, 255, 208, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.8rem;
+      font-weight: 700;
+      color: #2affd0;
+      text-shadow: 0 0 14px #2affd0;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: box-shadow 0.3s, transform 0.15s;
+      user-select: none;
+    }
+
+    .avatar.pulse {
+      animation: pulseGlow 0.7s ease-out;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 22px rgba(42, 255, 208, 0.4); transform: scale(1); }
+      35% { box-shadow: 0 0 55px #2affd0, 0 0 100px rgba(42, 255, 208, 0.5); transform: scale(1.06); }
+      100% { box-shadow: 0 0 22px rgba(42, 255, 208, 0.4); transform: scale(1); }
+    }
+
+    .name-titles h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(to right, #ffffff, #b6f0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+
+    .name-titles h1 span {
+      background: linear-gradient(to right, #2affd0, #86f0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      color: #8fa5bc;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(42, 255, 208, 0.12);
+      border: 1px solid rgba(42, 255, 208, 0.35);
+      border-radius: 40px;
+      padding: 0.25rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2affd0;
+      letter-spacing: 0.3px;
+      transition: box-shadow 0.3s;
+    }
+
+    .badge:hover {
+      animation: badgeShine 0.6s;
+    }
+
+    @keyframes badgeShine {
+      0% { box-shadow: 0 0 0 rgba(42, 255, 208, 0); }
+      50% { box-shadow: 0 0 18px #2affd0; }
+      100% { box-shadow: 0 0 0 rgba(42, 255, 208, 0); }
+    }
+
+    /* ===== 第1页：概览三栏 ===== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.6rem;
+      margin: 1.6rem 0 0.5rem;
+    }
+
+    .info-panel {
+      background: rgba(8, 14, 20, 0.8);
+      border: 1px solid #1e2f3e;
+      border-radius: 1.6rem;
+      padding: 1.7rem 1.6rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-panel:hover {
+      border-color: #2affd0;
+      box-shadow: 0 0 22px rgba(42, 255, 208, 0.1);
+    }
+
+    .info-panel h2 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #9ab0c7;
+      font-weight: 600;
+      margin-bottom: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 4px solid #2affd0;
+      padding-left: 12px;
+    }
+
+    .info-panel h2 i {
+      font-style: normal;
+      font-size: 1.3rem;
+    }
+
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+      padding-bottom: 0.5rem;
+      font-size: 0.98rem;
+    }
+
+    .stat-label {
+      color: #8fa5bc;
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-weight: 700;
+      color: #f0f9ff;
+      background: rgba(42, 255, 208, 0.1);
+      padding: 0.18rem 0.95rem;
+      border-radius: 30px;
+      border: 1px solid rgba(42, 255, 208, 0.3);
+      white-space: nowrap;
+    }
+
+    .weapon-highlight {
+      border-color: #3a5a6b;
+      position: relative;
+    }
+
+    .weapon-highlight::after {
+      content: '🔫';
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      font-size: 2rem;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    /* ===== 第2页：武器与狙击 ===== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin-top: 1.2rem;
+    }
+
+    .detail-card {
+      background: rgba(8, 14, 20, 0.8);
+      border: 1px solid #1e2f3e;
+      border-radius: 1.8rem;
+      padding: 2rem;
+      transition: border-color 0.2s;
+    }
+
+    .detail-card:hover {
+      border-color: #2affd0;
+    }
+
+    .detail-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .detail-card h3 small {
+      font-size: 0.8rem;
+      color: #2affd0;
+      font-weight: 400;
+      background: rgba(42, 255, 208, 0.1);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .weapon-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .spec-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .spec-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: #a0b8ce;
+    }
+
+    .spec-bar-bg {
+      background: #0d1a24;
+      height: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #1e3a4b;
+    }
+
+    .spec-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2affd0, #00c8ff);
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(42, 255, 208, 0.7);
+      width: 0;
+      animation: barFill 1.4s ease-out forwards;
+    }
+
+    @keyframes barFill {
+      to { width: var(--target, 96%); }
+    }
+
+    .sniper-stat-big {
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .sniper-stat-big .number {
+      font-size: 4.5rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #2affd0, #86f0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+      text-shadow: 0 0 40px rgba(42, 255, 208, 0.3);
+    }
+
+    .sniper-stat-big .desc {
+      font-size: 1rem;
+      color: #8fa5bc;
+      margin-top: 0.3rem;
+    }
+
+    /* ===== 第3页：地图与干员 ===== */
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .map-card {
+      background: linear-gradient(145deg, #0a121c, #071019);
+      border: 1px solid #1e3a4b;
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-card:hover {
+      border-color: #2affd0;
+      transform: translateY(-4px);
+    }
+
+    .map-card::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(42, 255, 208, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .map-card h4 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .map-card .map-meta {
+      color: #7a96ad;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .map-card .map-desc {
+      color: #b6c9dd;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .operator-full {
+      background: linear-gradient(145deg, #0a121c, #071019);
+      border: 1px solid #1e3a4b;
+      border-radius: 1.8rem;
+      padding: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .operator-full .operator-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid #1e3a4b;
+      padding-bottom: 1rem;
+    }
+
+    .operator-full .operator-icon {
+      width: 48px;
+      height: 48px;
+      background: #1c2c3a;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      border: 1px solid #2affd0;
+      color: #2affd0;
+    }
+
+    .operator-full h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .operator-full h3 small {
+      font-size: 0.85rem;
+      color: #2affd0;
+      font-weight: 400;
+      margin-left: 10px;
+      background: rgba(42, 255, 208, 0.1);
+      padding: 3px 12px;
+      border-radius: 20px;
+    }
+
+    .operator-full .operator-desc {
+      color: #b6c9dd;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+    }
+
+    .ability-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .ability-tag {
+      background: rgba(42, 255, 208, 0.08);
+      border: 1px solid rgba(42, 255, 208, 0.3);
+      color: #b6f0ff;
+      border-radius: 30px;
+      padding: 0.35rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      cursor: default;
+      position: relative;
+    }
+
+    .ability-tag:hover {
+      background: rgba(42, 255, 208, 0.25);
+      border-color: #2affd0;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(42, 255, 208, 0.2);
+    }
+
+    .ability-tag[data-hint]:hover::after {
+      content: attr(data-hint);
+      position: absolute;
+      bottom: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0b1a24;
+      border: 1px solid #2affd0;
+      color: #b6f0ff;
+      font-size: 0.72rem;
+      padding: 3px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+      z-index: 10;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    }
+
+    /* ===== 第4页：机密档案 ===== */
+    .secret-page {
+      text-align: center;
+      padding: 1rem 0.5rem;
+    }
+
+    .secret-lock {
+      font-size: 5rem;
+      margin-bottom: 0.5rem;
+      filter: drop-shadow(0 0 30px rgba(42, 255, 208, 0.5));
+      animation: floatLock 3s ease-in-out infinite;
+    }
+
+    @keyframes floatLock {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .secret-page h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .secret-page .sub {
+      color: #8fa5bc;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .secret-unlock-btn {
+      background: rgba(42, 255, 208, 0.12);
+      border: 1px solid #2affd0;
+      color: #2affd0;
+      border-radius: 50px;
+      padding: 0.9rem 2.8rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.25s;
+      letter-spacing: 0.5px;
+    }
+
+    .secret-unlock-btn:hover {
+      background: rgba(42, 255, 208, 0.25);
+      box-shadow: 0 0 30px rgba(42, 255, 208, 0.3);
+      transform: scale(1.03);
+    }
+
+    .secret-content {
+      display: none;
+      text-align: left;
+      margin-top: 2rem;
+      background: rgba(8, 14, 20, 0.9);
+      border: 1px dashed #2affd0;
+      border-radius: 1.5rem;
+      padding: 1.8rem 2rem;
+      animation: pageFade 0.4s ease;
+    }
+
+    .secret-content.show {
+      display: block;
+    }
+
+    .secret-content ul {
+      margin: 1rem 0 0 1.2rem;
+      color: #b6d0e6;
+      line-height: 2;
+    }
+
+    .secret-content code {
+      background: #1c2e3c;
+      padding: 2px 10px;
+      border-radius: 12px;
+      color: #2affd0;
+      font-family: monospace;
+    }
+
+    /* ===== 第5页：害羞7收藏 ===== */
+    .cosplay-hero {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      background: linear-gradient(145deg, #0a121c, #071019);
+      border: 1px solid #1e3a4b;
+      border-radius: 1.8rem;
+      padding: 2rem 2.2rem;
+      margin-top: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cosplay-hero::before {
+      content: '🌸';
+      position: absolute;
+      top: -30px;
+      right: -20px;
+      font-size: 9rem;
+      opacity: 0.06;
+      transform: rotate(20deg);
+      pointer-events: none;
+    }
+
+    .cosplay-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2a1e3c, #1a0e2c);
+      border: 3px solid #ff7eb3;
+      box-shadow: 0 0 28px rgba(255, 126, 179, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      flex-shrink: 0;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cosplay-avatar:hover {
+      transform: scale(1.05) rotate(-3deg);
+      box-shadow: 0 0 40px rgba(255, 126, 179, 0.7);
+    }
+
+    .cosplay-info {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .cosplay-info h2 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+
+    .cosplay-info h2 span {
+      background: linear-gradient(to right, #ff7eb3, #ff9ecb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cosplay-info .cn-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ff7eb3;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .cosplay-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+
+    .cosplay-tag {
+      background: rgba(255, 126, 179, 0.1);
+      border: 1px solid rgba(255, 126, 179, 0.4);
+      color: #ffc4dc;
+      border-radius: 30px;
+      padding: 0.3rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .cosplay-tag.loc {
+      background: rgba(255, 126, 179, 0.18);
+      color: #ffb0d0;
+    }
+
+    .gallery-section {
+      margin-top: 1.8rem;
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .gallery-header h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffc4dc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gallery-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .gallery-viewport {
+      flex: 1;
+      overflow: hidden;
+      border-radius: 1.2rem;
+      border: 1px solid #3a2235;
+      background: #0d0812;
+      position: relative;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s, opacity 0.3s;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .gallery-img:hover {
+      transform: scale(1.02);
+    }
+
+    .gallery-nav {
+      background: rgba(255, 126, 179, 0.1);
+      border: 1px solid #ff7eb3;
+      color: #ffc4dc;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .gallery-nav:hover {
+      background: rgba(255, 126, 179, 0.25);
+      box-shadow: 0 0 16px rgba(255, 126, 179, 0.4);
+    }
+
+    .gallery-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 0.8rem;
+    }
+
+    .gallery-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3a2235;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .gallery-dot.active {
+      background: #ff7eb3;
+      box-shadow: 0 0 8px #ff7eb3;
+      width: 22px;
+      border-radius: 10px;
+    }
+
+    .moe-test-section {
+      margin-top: 1.8rem;
+      background: rgba(8, 14, 20, 0.8);
+      border: 1px solid #3a2235;
+      border-radius: 1.6rem;
+      padding: 1.6rem 2rem;
+    }
+
+    .moe-test-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .moe-test-header h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffc4dc;
+    }
+
+    .moe-test-btn {
+      background: rgba(255, 126, 179, 0.15);
+      border: 1px solid #ff7eb3;
+      color: #ffc4dc;
+      border-radius: 40px;
+      padding: 0.6rem 1.8rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .moe-test-btn:hover {
+      background: rgba(255, 126, 179, 0.3);
+      box-shadow: 0 0 20px rgba(255, 126, 179, 0.3);
+    }
+
+    .moe-test-result {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: #e0c8e8;
+      min-height: 1.6em;
+      padding: 0.8rem 1.2rem;
+      background: rgba(255, 126, 179, 0.05);
+      border-left: 3px solid #ff7eb3;
+      border-radius: 0 12px 12px 0;
+      display: none;
+      animation: pageFade 0.3s ease;
+    }
+
+    .moe-test-result.show {
+      display: block;
+    }
+
+    .flip-card-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.8rem;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 200px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.6rem;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid #1e3a4b;
+    }
+
+    .flip-front {
+      background: rgba(8, 14, 20, 0.9);
+      align-items: center;
+      text-align: center;
+    }
+
+    .flip-front .icon {
+      font-size: 2.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .flip-front h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffc4dc;
+      margin-bottom: 0.3rem;
+    }
+
+    .flip-front p {
+      font-size: 0.8rem;
+      color: #7a96ad;
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, #1a1025, #0f0a18);
+      border-color: #ff7eb3;
+      transform: rotateY(180deg);
+      color: #e0c8e8;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* ===== 第6页：合照 ===== */
+    .final-page {
+      text-align: center;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .final-page h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.3rem;
+      text-shadow: 0 0 20px rgba(255, 126, 179, 0.4);
+    }
+    
+    .final-page h2 span {
+      color: #ff7eb3;
+    }
+
+    .final-page .sub {
+      color: #b6c9dd;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .photo-frame {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+      border-radius: 1.8rem;
+      padding: 6px;
+      background: linear-gradient(45deg, #2affd0, #ff7eb3, #2affd0);
+      background-size: 200% 200%;
+      animation: gradientBorder 4s linear infinite;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 40px rgba(255, 126, 179, 0.2);
+    }
+
+    @keyframes gradientBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 1.4rem;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .photo-frame img:hover {
+      transform: scale(1.01);
+    }
+
+    .heart-meter {
+      max-width: 600px;
+      margin: 1.5rem auto 0;
+      background: rgba(8, 14, 20, 0.8);
+      border: 1px solid #3a2235;
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.5rem;
+    }
+
+    .heart-meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #ffc4dc;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .heart-meter-bg {
+      background: #1a1025;
+      height: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #3a2235;
+    }
+
+    .heart-meter-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ff7eb3, #ff9ecb, #ffd1e3);
+      border-radius: 12px;
+      box-shadow: 0 0 14px rgba(255, 126, 179, 0.7);
+      animation: fillHeart 2s ease-out;
+    }
+
+    @keyframes fillHeart {
+      from { width: 0%; }
+    }
+
+    .final-quote {
+      max-width: 600px;
+      margin: 1.2rem auto 0;
+      background: rgba(255, 126, 179, 0.08);
+      border-left: 4px solid #ff7eb3;
+      border-radius: 0 1.2rem 1.2rem 0;
+      padding: 1.2rem 1.8rem;
+      color: #e0c8e8;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    /* ===== 第7页：跳一跳小游戏 ===== */
+    .game-page {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .game-page h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+    
+    .game-page h2 span {
+      color: #ff7eb3;
+    }
+
+    .game-page .sub {
+      color: #ffb0d0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 10px rgba(255,126,179,0.5);
+    }
+
+    .game-container {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 16 / 9;
+      background: #0b1018;
+      border: 2px solid #ff7eb3;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(255,126,179,0.2) inset, 0 10px 30px rgba(0,0,0,0.5);
+      cursor: pointer;
+    }
+
+    /* 游戏画布（JS动态绘制或DOM控制） */
+    .game-ground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 20%;
+      background: linear-gradient(to top, #1a1025, transparent);
+      border-top: 1px dashed rgba(255,126,179,0.3);
+    }
+
+    .game-box {
+      position: absolute;
+      bottom: 20%;
+      left: 100px;
+      width: 40px;
+      height: 40px;
+      background: #2affd0;
+      border-radius: 8px;
+      box-shadow: 0 0 15px #2affd0;
+      transition: transform 0.1s;
+      z-index: 10;
+    }
+
+    .game-obstacle {
+      position: absolute;
+      bottom: 20%;
+      width: 30px;
+      height: 50px;
+      background: #ff7eb3;
+      border-radius: 4px;
+      box-shadow: 0 0 15px #ff7eb3;
+      z-index: 5;
+    }
+
+    .game-score-board {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      z-index: 20;
+      text-shadow: 0 0 10px #2affd0;
+    }
+
+    .game-tip {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      background: rgba(0,0,0,0.7);
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 1rem;
+      z-index: 30;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .game-over {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(11, 16, 24, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .game-over.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .game-over h3 {
+      font-size: 2rem;
+      color: #ff7eb3;
+      margin-bottom: 10px;
+    }
+    .game-over p {
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .game-over button {
+      background: #ff7eb3;
+      color: #fff;
+      border: none;
+      padding: 10px 30px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .game-over button:hover {
+      transform: scale(1.05);
+    }
+
+    .game-controls {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 15px;
+    }
+
+    .game-btn {
+      background: rgba(255, 126, 179, 0.15);
+      border: 1px solid #ff7eb3;
+      color: #fff;
+      border-radius: 50px;
+      padding: 0.8rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .game-btn:active, .game-btn.pressing {
+      background: #ff7eb3;
+      box-shadow: 0 0 25px #ff7eb3;
+      transform: scale(0.95);
+    }
+
+    /* ===== 底部与分页 ===== */
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.8rem;
+      font-size: 0.82rem;
+      color: #4f657c;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 1.2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .page-indicator {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1e2f3e;
+      transition: all 0.2s;
+    }
+
+    .dot.active {
+      background: #2affd0;
+      box-shadow: 0 0 10px #2affd0;
+      width: 22px;
+      border-radius: 10px;
+    }
+
+    .dot.active.pink-dot {
+      background: #ff7eb3;
+      box-shadow: 0 0 10px #ff7eb3;
+    }
+
+    .arrow-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .arrow-btn {
+      background: rgba(8, 14, 20, 0.8);
+      border: 1px solid #1e2f3e;
+      color: #8fa5bc;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+
+    .arrow-btn:hover {
+      border-color: #ff7eb3;
+      color: #ff7eb3;
+      box-shadow: 0 0 14px rgba(255, 126, 179, 0.2);
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      border-color: #1e2f3e;
+      color: #4f657c;
+      box-shadow: none;
+    }
+
+    .version {
+      background: #16222e;
+      padding: 0.25rem 1.1rem;
+      border-radius: 30px;
+      color: #6e8aa8;
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s;
+      user-select: none;
+    }
+
+    .version:hover {
+      color: #2affd0;
+      background: #1e2f3e;
+    }
+
+    .easter-egg {
+      margin-top: 1rem;
+      background: #0a151f;
+      border: 1px dashed #2affd0;
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.6rem;
+      color: #9fc7e0;
+      font-size: 0.9rem;
+      display: none;
+      animation: pageFade 0.4s ease;
+    }
+
+    .easter-egg.show {
+      display: block;
+    }
+
+    .close-egg {
+      margin-left: auto;
+      background: none;
+      border: 1px solid #2affd0;
+      color: #2affd0;
+      border-radius: 20px;
+      padding: 2px 12px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .close-egg:hover {
+      background: rgba(42,255,208,0.15);
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 900px) {
+      .info-grid, .two-col, .map-grid, .flip-card-section {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .card {
+        padding: 2rem 1.5rem;
+        min-height: auto;
+      }
+      .name-titles h1 { font-size: 2.4rem; }
+      .avatar { width: 90px; height: 90px; font-size: 2.8rem; }
+      .cosplay-hero { padding: 1.5rem; gap: 1.2rem; }
+      .cosplay-avatar { width: 100px; height: 100px; font-size: 3.2rem; }
+      .cosplay-info h2 { font-size: 1.9rem; }
+    }
+
+    @media (max-width: 520px) {
+      .name-titles h1 { font-size: 1.9rem; }
+      .avatar { width: 70px; height: 70px; font-size: 2.2rem; }
+      .nav-btn { font-size: 0.78rem; padding: 0.35rem 1rem; }
+      .page-nav { gap: 0.4rem; }
+      .sniper-stat-big .number { font-size: 3rem; }
+      .flip-card { height: 180px; }
+      .gallery-nav { width: 36px; height: 36px; font-size: 1rem; }
+      .final-page h2, .game-page h2 { font-size: 1.8rem; }
+      .game-btn { padding: 0.6rem 1.5rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- 顶部翻页导航 -->
+    <nav class="page-nav">
+      <button class="nav-btn active" data-page="0">概览</button>
+      <button class="nav-btn" data-page="1">武器与狙击</button>
+      <button class="nav-btn" data-page="2">地图与干员</button>
+      <button class="nav-btn" data-page="3">机密档案</button>
+      <button class="nav-btn" data-page="4">特别收藏</button>
+      <button class="nav-btn" data-page="5" style="border-color: #ff7eb3; color: #ffb0d0;">压轴合照</button>
+      <button class="nav-btn game-tab" data-page="6">🎮 跳一跳</button>
+    </nav>
+
+    <!-- 页面容器 -->
+    <div class="pages-container">
+
+      <!-- ========== 第1页：概览 ========== -->
+      <section class="page active" id="page-0">
+        <div class="profile-header">
+          <div class="avatar" id="avatar">汐</div>
+          <div class="name-titles">
+            <h1><span>今汐</span>大人</h1>
+            <div class="tagline">
+              <span>18岁</span>
+              <span class="badge" title="悬停闪烁">⚡ 三角洲 · 疾风</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-panel">
+            <h2><i>📋</i> 档案</h2>
+            <div class="stat-list">
+              <div class="stat-item"><span class="stat-label">代号</span><span class="stat-value">今汐大人</span></div>
+              <div class="stat-item"><span class="stat-label">年龄</span><span class="stat-value">18</span></div>
+              <div class="stat-item"><span class="stat-label">最爱游戏</span><span class="stat-value">三角洲行动</span></div>
+              <div class="stat-item"><span class="stat-label">惯用干员</span><span class="stat-value">疾风</span></div>
+            </div>
+          </div>
+          <div class="info-panel weapon-highlight">
+            <h2><i>🔫</i> 武器 & 狙击</h2>
+            <div class="stat-list">
+              <div class="stat-item"><span class="stat-label">最爱武器</span><span class="stat-value" style="color:#2affd0;">QJB201</span></div>
+              <div class="stat-item"><span class="stat-label">偏好类型</span><span class="stat-value">狙击</span></div>
+            </div>
+            <div class="sniper-skill" style="margin-top: 1rem;">
+              <div class="skill-label" style="display:flex; justify-content:space-between; font-size:0.85rem; color:#a0b8ce;">
+                <span>狙击精准度</span><span style="color:#2affd0;">98% · 例无虚发</span>
+              </div>
+              <div class="spec-bar-bg" style="margin-top:6px;"><div class="spec-bar-fill" style="--target:96%; width:96%;"></div></div>
+            </div>
+          </div>
+          <div class="info-panel">
+            <h2><i>🗺️</i> 常驻战区</h2>
+            <div class="map-list">
+              <div class="map-item"><span class="map-icon">🚀</span><span class="map-name">航天基地</span><span class="map-tag">专精</span></div>
+              <div class="map-item"><span class="map-icon">🏗️</span><span class="map-name">零号大坝</span><span class="map-tag">专精</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-block" style="margin-top:1.6rem;">
+          <span>“</span>在三角洲的战场上，我就是疾风——快、准、狠。QJB201和狙击，是我的答案。<span style="margin-left:auto; opacity:0.5;">”</span>
+        </div>
+      </section>
+
+      <!-- ========== 第2页：武器与狙击 ========== -->
+      <section class="page" id="page-1">
+        <div class="profile-header">
+          <div class="avatar">汐</div>
+          <div class="name-titles">
+            <h1>武器<span>专精</span></h1>
+            <div class="tagline"><span>QJB201 · 狙击</span><span class="badge">🔫 百发百中</span></div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="detail-card">
+            <h3>QJB201 <small>最爱武器</small></h3>
+            <p style="color:#b6c9dd; font-size:0.95rem; margin-bottom:1.2rem; line-height:1.6;">轻机枪中的王者，兼顾火力压制与精准度。</p>
+            <div class="weapon-specs">
+              <div class="spec-row"><div class="spec-label"><span>伤害</span><span>88%</span></div><div class="spec-bar-bg"><div class="spec-bar-fill" style="--target:88%; width:88%;"></div></div></div>
+              <div class="spec-row"><div class="spec-label"><span>精准度</span><span>92%</span></div><div class="spec-bar-bg"><div class="spec-bar-fill" style="--target:92%; width:92%;"></div></div></div>
+              <div class="spec-row"><div class="spec-label"><span>射速</span><span>78%</span></div><div class="spec-bar-bg"><div class="spec-bar-fill" style="--target:78%; width:78%;"></div></div></div>
+            </div>
+          </div>
+          <div class="detail-card">
+            <h3>狙击专精 <small>例无虚发</small></h3>
+            <div class="sniper-stat-big"><div class="number">98%</div><div class="desc">综合狙击命中率</div></div>
+            <div class="weapon-specs" style="margin-top:1rem;">
+              <div class="spec-row"><div class="spec-label"><span>远距离精度</span><span>99%</span></div><div class="spec-bar-bg"><div class="spec-bar-fill" style="--target:99%; width:99%;"></div></div></div>
+              <div class="spec-row"><div class="spec-label"><span>开镜速度</span><span>94%</span></div><div class="spec-bar-bg"><div class="spec-bar-fill" style="--target:94%; width:94%;"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 第3页：地图与干员 ========== -->
+      <section class="page" id="page-2">
+        <div class="profile-header">
+          <div class="avatar">汐</div>
+          <div class="name-titles">
+            <h1>作战<span>领域</span></h1>
+            <div class="tagline"><span>航天基地 · 零号大坝</span><span class="badge">⚡ 疾风主场</span></div>
+          </div>
+        </div>
+        <div class="map-grid">
+          <div class="map-card"><h4>🚀 航天基地</h4><div class="map-meta">专精地图 · 中远距离交火</div><div class="map-desc">广阔地形与高台点位，非常适合狙击手发挥。配合QJB201形成远近双重压制。</div></div>
+          <div class="map-card"><h4>🏗️ 零号大坝</h4><div class="map-meta">专精地图 · 机动压制</div><div class="map-desc">复杂的掩体与快速转移路线，完美契合疾风的高机动特性。</div></div>
+        </div>
+        <div class="operator-full">
+          <div class="operator-header"><div class="operator-icon">⚡</div><h3>疾风 <small>主战干员</small></h3></div>
+          <div class="operator-desc">战场上的闪电，以极限速度穿梭于火线。依靠高机动与瞬间爆发主导战局。</div>
+          <div class="ability-tags">
+            <span class="ability-tag" data-hint="移动速度+40%">⚡ 极速突袭</span>
+            <span class="ability-tag" data-hint="侦测周围敌人位置">🌀 动态感知</span>
+            <span class="ability-tag" data-hint="闪避冷却减少30%">💨 迅捷闪避</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 第4页：机密档案 ========== -->
+      <section class="page" id="page-3">
+        <div class="secret-page">
+          <div class="secret-lock">🔒</div>
+          <h2>机密档案</h2>
+          <div class="sub">这里存放着今汐大人的隐藏数据……</div>
+          <button class="secret-unlock-btn" id="unlockSecret">🔓 点击解锁</button>
+          <div class="secret-content" id="secretContent">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;"><span style="color:#2affd0; font-weight:700; font-size:1.1rem;">📂 机密数据已解密</span></div>
+            <ul>
+              <li>使用QJB201时，压枪稳定性额外提升 <code>+15%</code></li>
+              <li>在航天基地的狙击命中率高达 <code>99.2%</code></li>
+              <li>零号大坝地图中，疾风的移动速度加成触发率 <code>100%</code></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 第5页：特别收藏 - 害羞7 ========== -->
+      <section class="page" id="page-4">
+        <div class="cosplay-hero">
+          <div class="cosplay-avatar" id="cosplayAvatar">🌸</div>
+          <div class="cosplay-info">
+            <div class="cn-label">✨ Favorite Cosplayer · 呆萌属性</div>
+            <h2>CN · <span>害羞7</span></h2>
+            <div class="cosplay-tags">
+              <span class="cosplay-tag loc">📍 湖南人</span>
+              <span class="cosplay-tag loc">🏙️ 现居上海</span>
+              <span class="cosplay-tag" style="background: rgba(255,126,179,0.25); border-color:#ff7eb3;">🤖 性格呆萌 · 像人机</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-section">
+          <div class="gallery-header"><h3>📸 近期照片</h3><span style="font-size:0.8rem; color:#7a96ad;">点击照片有惊喜 · 左右切换</span></div>
+          <div class="gallery-container">
+            <button class="gallery-nav" id="prevPhoto">←</button>
+            <div class="gallery-viewport" id="photoViewport"><img class="gallery-img" id="galleryImage" src="" alt="害羞7的近期照片"></div>
+            <button class="gallery-nav" id="nextPhoto">→</button>
+          </div>
+          <div class="gallery-dots" id="galleryDots"></div>
+        </div>
+        <div class="moe-test-section">
+          <div class="moe-test-header"><span style="font-size:1.3rem;">🤖</span><h4>“人机感”萌点测试</h4></div>
+          <button class="moe-test-btn" id="moeTestBtn">⚡ 测试她的呆萌指数</button>
+          <div class="moe-test-result" id="moeTestResult"></div>
+        </div>
+        <div class="flip-card-section">
+          <div class="flip-card">
+            <div class="flip-inner">
+              <div class="flip-front"><div class="icon">🤖</div><h4>“人机”日常</h4><p>悬停翻转查看</p></div>
+              <div class="flip-back">平时呆呆的，像个人机一样。经常在直播或者线下活动中突然“断线”，反应慢半拍。</div>
+            </div>
+          </div>
+          <div class="flip-card">
+            <div class="flip-inner">
+              <div class="flip-front"><div class="icon">🌶️</div><h4>湘妹子的反差</h4><p>悬停翻转查看</p></div>
+              <div class="flip-back">虽然来自火辣的湖南，但害羞7却有着软萌可爱的性格。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 第6页：压轴合照 ========== -->
+      <section class="page" id="page-5">
+        <div class="final-page">
+          <h2>✨ 永恒 <span>瞬间</span> ✨</h2>
+          <div class="sub">与害羞7的珍贵合影 · 压轴珍藏</div>
+          <div class="photo-frame">
+            <!-- 【注意】请将下面的 src 替换为您合照的实际路径 -->
+            <img id="finalPhoto" src="/myweb2/P7.jpg" alt="与害羞7的合照" title="点击有爱心特效">
+          </div>
+          <div class="heart-meter">
+            <div class="heart-meter-label"><span>💖 心动值 / 追星成功度</span><span>100% MAX</span></div>
+            <div class="heart-meter-bg"><div class="heart-meter-fill"></div></div>
+          </div>
+          <div class="final-quote">
+            <p>“ 在虚拟与现实交织的次元里，能留下一张这样充满粉色泡泡的合影，大概是属于今汐大人的究极浪漫。 ”</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 第7页：跳一跳小游戏 ========== -->
+      <section class="page" id="page-6">
+        <div class="game-page">
+          <h2>🎮 极速 <span>跳一跳</span></h2>
+          <div class="sub">今汐大人得了777分，你能得几分？</div>
+          
+          <div class="game-container" id="gameContainer">
+            <div class="game-ground"></div>
+            <div class="game-score-board" id="gameScoreBoard">分数: 0</div>
+            <div class="game-tip" id="gameTip">按住下方按钮蓄力，松开跳跃</div>
+            
+            <!-- 游戏对象 -->
+            <div class="game-box" id="player"></div>
+            <!-- 障碍物动态生成 -->
+            <div id="obstaclesContainer"></div>
+
+            <!-- 游戏结束面板 -->
+            <div class="game-over" id="gameOverPanel">
+              <h3>挑战结束</h3>
+              <p>你的得分：<span id="finalScore">0</span> 分</p>
+              <button id="restartBtn">再来一次</button>
+            </div>
+          </div>
+
+          <div class="game-controls">
+            <!-- 按钮负责蓄力 -->
+            <button class="game-btn" id="jumpBtn">按住蓄力</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 底部：页码指示 + 左右箭头 + 版本号 -->
+    <div class="page-footer">
+      <div class="page-indicator" id="pageDots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot pink-dot"></div>
+        <div class="dot game-tab-dot"></div>
+      </div>
+      <div class="arrow-group">
+        <button class="arrow-btn" id="prevBtn" disabled>←</button>
+        <button class="arrow-btn" id="nextBtn">→</button>
+      </div>
+      <div class="version" id="eggTrigger" title="点一下有惊喜">⚡ 疾风特化版 · 2025</div>
+    </div>
+
+    <!-- 底部彩蛋面板 -->
+    <div class="easter-egg" id="eggPanel">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <span style="color: #2affd0; font-weight: 700;">🔓 小惊喜已触发</span>
+        <button class="close-egg" id="closeEgg">关闭</button>
+      </div>
+      <ul style="margin-top: 8px; padding-left: 20px; color: #b6d0e6;">
+        <li>按下键盘 <code>J</code> 键，能力标签会闪亮</li>
+        <li>第5页和第6页的照片可以点击，有爱心特效</li>
+        <li>第7页藏着一个小游戏，快来挑战今汐大人的777分记录吧！</li>
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      // ===== 翻页系统 =====
+      const pages = document.querySelectorAll('.page');
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const dots = document.querySelectorAll('.dot');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      let currentPage = 0;
+      const totalPages = pages.length;
+
+      // 防止滑动的变量
+      let startX = 0;
+      let startY = 0;
+
+      function goToPage(index) {
+        if (index < 0 || index >= totalPages) return;
+        currentPage = index;
+
+        pages.forEach((p, i) => p.classList.toggle('active', i === index));
+        navBtns.forEach((b, i) => b.classList.toggle('active', i === index));
+        dots.forEach((d, i) => {
+          d.classList.toggle('active', i === index);
+          if (i === 5) d.classList.add('pink-dot');
+          if (i === 6) d.style.background = '#ff7eb3';
+        });
+
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === totalPages - 1;
+      }
+
+      navBtns.forEach((btn, i) => btn.addEventListener('click', () => goToPage(i)));
+      prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
+      nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
+
+      document.addEventListener('keydown', function(e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowLeft') goToPage(currentPage - 1);
+        else if (e.key === 'ArrowRight') goToPage(currentPage + 1);
+      });
+
+      // ===== 点击头像脉冲 =====
+      document.querySelectorAll('.avatar').forEach(av => {
+        av.addEventListener('click', function() {
+          this.classList.add('pulse');
+          setTimeout(() => this.classList.remove('pulse'), 700);
+        });
+      });
+
+      // ===== 照片画廊 =====
+           const photoUrls = [
+        "/myweb2/P1.jpg", 
+        "/myweb2/P2.jpg",
+        "/myweb2/P3.jpg", 
+        "/myweb2/P4.jpg",
+        "/myweb2/P5.jpg", 
+        "/myweb2/P6.jpg" 
+      ];
+
+      const galleryImage = document.getElementById('galleryImage');
+      const prevPhotoBtn = document.getElementById('prevPhoto');
+      const nextPhotoBtn = document.getElementById('nextPhoto');
+      const galleryDotsContainer = document.getElementById('galleryDots');
+      let currentPhotoIndex = 0;
+
+      photoUrls.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+        dot.addEventListener('click', () => showPhoto(i));
+        galleryDotsContainer.appendChild(dot);
+      });
+
+      function showPhoto(index) {
+        if (index < 0) index = photoUrls.length - 1;
+        if (index >= photoUrls.length) index = 0;
+        currentPhotoIndex = index;
+        galleryImage.style.opacity = '0';
+        setTimeout(() => {
+          galleryImage.src = photoUrls[index];
+          galleryImage.onload = () => galleryImage.style.opacity = '1';
+        }, 150);
+        document.querySelectorAll('.gallery-dot').forEach((dot, i) => dot.classList.toggle('active', i === index));
+      }
+
+      showPhoto(0);
+      prevPhotoBtn.addEventListener('click', () => showPhoto(currentPhotoIndex - 1));
+      nextPhotoBtn.addEventListener('click', () => showPhoto(currentPhotoIndex + 1));
+
+      function createHearts(e, count = 6) {
+        for (let i = 0; i < count; i++) {
+          setTimeout(() => {
+            const heart = document.createElement('span');
+            heart.textContent = Math.random() > 0.5 ? '💖' : '✨';
+            heart.style.position = 'fixed';
+            heart.style.left = (e.clientX || window.innerWidth / 2) + 'px';
+            heart.style.top = (e.clientY || window.innerHeight / 2) + 'px';
+            heart.style.fontSize = (1 + Math.random()) + 'rem';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '9999';
+            heart.style.transition = 'all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+            heart.style.opacity = '1';
+            document.body.appendChild(heart);
+            requestAnimationFrame(() => {
+              heart.style.transform = `translate(${(Math.random() - 0.5) * 200}px, ${-100 - Math.random() * 150}px) scale(${0.8 + Math.random() * 0.5}) rotate(${(Math.random() - 0.5) * 60}deg)`;
+              heart.style.opacity = '0';
+            });
+            setTimeout(() => heart.remove(), 1100);
+          }, i * 50);
+        }
+      }
+
+      document.getElementById('photoViewport').addEventListener('click', function(e) {
+        createHearts(e, 5);
+      });
+
+      document.getElementById('finalPhoto').addEventListener('click', function(e) {
+        createHearts(e, 15); 
+      });
+
+      // ===== 萌点测试 =====
+      const moeTestBtn = document.getElementById('moeTestBtn');
+      const moeTestResult = document.getElementById('moeTestResult');
+      const moeResults = [
+        "呆萌指数：99% 🤖 —— 检测到强烈的人机反应，仿佛正在加载中...",
+        "呆萌指数：85% 🌸 —— 反应慢了半拍，但可爱度直接拉满！",
+        "呆萌指数：92% 🤖 —— 系统提示：该Coser正处于“我是谁？我在哪？”的待机状态。",
+        "呆萌指数：100% 💖 —— 彻底的人机模式，呆到深处自然萌！",
+        "呆萌指数：97% 🎀 —— 大脑正在缓冲，请稍后再试... 但是真的好可爱！"
+      ];
+      moeTestBtn.addEventListener('click', function() {
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => this.style.transform = '', 150);
+        const randomIndex = Math.floor(Math.random() * moeResults.length);
+        moeTestResult.classList.remove('show');
+        moeTestResult.textContent = '';
+        setTimeout(() => {
+          moeTestResult.classList.add('show');
+          let i = 0;
+          const text = moeResults[randomIndex];
+          const typeWriter = setInterval(() => {
+            if (i < text.length) { moeTestResult.textContent += text.charAt(i); i++; }
+            else clearInterval(typeWriter);
+          }, 30);
+        }, 100);
+      });
+
+      // ===== 彩蛋 =====
+      const eggTrigger = document.getElementById('eggTrigger');
+      const eggPanel = document.getElementById('eggPanel');
+      const closeEgg = document.getElementById('closeEgg');
+      eggTrigger.addEventListener('click', function(e) { e.stopPropagation(); eggPanel.classList.toggle('show'); });
+      closeEgg.addEventListener('click', function(e) { e.stopPropagation(); eggPanel.classList.remove('show'); });
+      document.addEventListener('click', function(e) {
+        if (eggPanel.classList.contains('show') && !eggPanel.contains(e.target) && e.target !== eggTrigger && !eggTrigger.contains(e.target)) {
+          eggPanel.classList.remove('show');
+        }
+      });
+      eggPanel.addEventListener('click', function(e) { e.stopPropagation(); });
+
+      // ===== 机密档案解锁 =====
+      const unlockBtn = document.getElementById('unlockSecret');
+      const secretContent = document.getElementById('secretContent');
+      const secretLock = document.querySelector('.secret-lock');
+      unlockBtn.addEventListener('click', function() {
+        const isShown = secretContent.classList.contains('show');
+        if (isShown) {
+          secretContent.classList.remove('show');
+          unlockBtn.textContent = '🔓 点击解锁';
+          secretLock.textContent = '🔒';
+        } else {
+          secretContent.classList.add('show');
+          unlockBtn.textContent = '🔒 点击锁定';
+          secretLock.textContent = '🔓';
+        }
+      });
+
+      // ===== 按J键闪光 =====
+      const abilityTags = document.querySelectorAll('.ability-tag');
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'j' || e.key === 'J') {
+          abilityTags.forEach(tag => {
+            tag.style.transition = 'all 0.2s'; tag.style.background = 'rgba(42, 255, 208, 0.4)';
+            tag.style.borderColor = '#2affd0'; tag.style.color = '#ffffff';
+            setTimeout(() => { tag.style.background = ''; tag.style.borderColor = ''; tag.style.color = ''; }, 400);
+          });
+        }
+      });
+
+      // ================= 第7页：跳一跳小游戏逻辑 =================
+      const gameContainer = document.getElementById('gameContainer');
+      const player = document.getElementById('player');
+      const gameScoreBoard = document.getElementById('gameScoreBoard');
+      const jumpBtn = document.getElementById('jumpBtn');
+      const gameOverPanel = document.getElementById('gameOverPanel');
+      const finalScoreSpan = document.getElementById('finalScore');
+      const restartBtn = document.getElementById('restartBtn');
+      const gameTip = document.getElementById('gameTip');
+      const obstaclesContainer = document.getElementById('obstaclesContainer');
+
+      let gameState = 'ready'; // ready, playing, jumping, over
+      let score = 0;
+      let isCharging = false;
+      let chargeStartTime = 0;
+      let chargePower = 0;
+      let animationFrameId = null;
+      
+      // 物理参数
+      const GRAVITY = 0.8;
+      const JUMP_MULTIPLIER = 0.35; // 蓄力时间转速度
+      
+      let playerX = 100;
+      let playerY = 0; // 基于底部的高度
+      let velocityY = 0;
+      let playerWidth = 40;
+      let playerHeight = 40;
+      
+      let obstacles = []; // {element, x, width}
+      let speed = 6;
+      let spawnTimer = 0;
+
+      // 初始化/重置游戏
+      function resetGame() {
+        cancelAnimationFrame(animationFrameId);
+        
+        gameState = 'ready';
+        score = 0;
+        playerX = 100;
+        playerY = 0;
+        velocityY = 0;
+        isCharging = false;
+        chargePower = 0;
+        obstacles.forEach(obs => obs.element.remove());
+        obstacles = [];
+        spawnTimer = 0;
+        speed = 6;
+        
+        player.style.transform = `translate(${playerX}px, 0px)`;
+        player.style.background = '#2affd0';
+        player.style.boxShadow = '0 0 15px #2affd0';
+        
+        gameScoreBoard.textContent = `分数: 0`;
+        gameOverPanel.classList.remove('show');
+        gameTip.style.opacity = '1';
+        gameTip.textContent = '按住下方按钮蓄力，松开跳跃';
+        jumpBtn.textContent = '按住蓄力';
+        jumpBtn.classList.remove('pressing');
+        
+        // 确保每次重置后都能重新绑定事件
+        updateGameLoop();
+      }
+
+      // 开始蓄力
+      function startCharge(e) {
+        if (e) e.preventDefault();
+        if (gameState === 'over' || gameState === 'jumping') return;
+        
+        if (gameState === 'ready') {
+          gameState = 'playing';
+          gameTip.style.opacity = '0';
+        }
+        
+        isCharging = true;
+        chargeStartTime = Date.now();
+        jumpBtn.classList.add('pressing');
+        jumpBtn.textContent = '蓄力中...';
+      }
+
+      // 结束蓄力并跳跃
+      function endCharge(e) {
+        if (e) e.preventDefault();
+        if (!isCharging) return;
+        isCharging = false;
+        jumpBtn.classList.remove('pressing');
+        
+        let holdTime = Date.now() - chargeStartTime;
+        // 限制最大蓄力时间 1000ms
+        if (holdTime > 1000) holdTime = 1000;
+        chargePower = holdTime;
+        
+        // 赋予向上速度 (蓄力时间越长，跳得越高)
+        velocityY = chargePower * JUMP_MULTIPLIER;
+        
+        gameState = 'jumping';
+        jumpBtn.textContent = '按住蓄力';
+      }
+
+      // 绑定按钮事件 (鼠标+触摸)
+      jumpBtn.addEventListener('mousedown', startCharge);
+      jumpBtn.addEventListener('touchstart', startCharge, {passive: false});
+      document.addEventListener('mouseup', endCharge);
+      document.addEventListener('touchend', endCharge);
+      
+      // 也可以点击整个游戏区域蓄力(体验更好)，但防止和跳转冲突，只监听游戏容器内部
+      gameContainer.addEventListener('mousedown', (e) => {
+        if(e.target === gameContainer || e.target.classList.contains('game-ground')) {
+          startCharge(e);
+        }
+      });
+      gameContainer.addEventListener('touchstart', (e) => {
+        if(e.target === gameContainer || e.target.classList.contains('game-ground')) {
+          startCharge(e);
+        }
+      }, {passive: false});
+      gameContainer.addEventListener('mouseup', endCharge);
+      gameContainer.addEventListener('touchend', endCharge);
+
+      // 游戏主循环
+      function updateGameLoop() {
+        if (gameState === 'playing' || gameState === 'jumping') {
+          
+          // 1. 处理跳跃物理
+          if (gameState === 'jumping') {
+            playerY += velocityY;
+            velocityY -= GRAVITY;
+            
+            // 落地检测
+            if (playerY <= 0) {
+              playerY = 0;
+              velocityY = 0;
+              gameState = 'playing';
+            }
+          }
+          
+          // 2. 移动障碍物 (背景向左移动)
+          // 为了营造跳跃感，如果跳得高，移动慢一点
+          let currentSpeed = speed;
+          if (playerY > 50) currentSpeed = speed * 0.6; 
+          
+          for (let i = obstacles.length - 1; i >= 0; i--) {
+            let obs = obstacles[i];
+            obs.x -= currentSpeed;
+            obs.element.style.transform = `translateX(${obs.x}px)`;
+            
+            // 碰撞检测 (简单的矩形碰撞)
+            // 玩家和障碍物都在地面上，且Y坐标接近0
+            if (playerY < 30) { // 如果跳得够高，可以越过
+              let playerRight = playerX + playerWidth;
+              let obsRight = obs.x + obs.width;
+              if (playerX < obsRight && playerRight > obs.x) {
+                // 碰撞了！
+                gameOver();
+                return;
+              }
+            }
+            
+            // 越过了障碍物，加分
+            if (obs.x < -50 && !obs.passed) {
+              obs.passed = true;
+              score += 7; // 每次加7分
+              gameScoreBoard.textContent = `分数: ${score}`;
+            }
+            
+            // 移除屏幕外的障碍物
+            if (obs.x < -100) {
+              obs.element.remove();
+              obstacles.splice(i, 1);
+            }
+          }
+          
+          // 3. 生成新障碍物
+          spawnTimer -= currentSpeed;
+          if (spawnTimer <= 0) {
+            spawnObstacle();
+            // 随机间隔，且分数越高间隔越短，速度越快
+            let baseInterval = 350;
+            let randomInterval = Math.random() * 250;
+            spawnTimer = baseInterval + randomInterval - Math.min(score * 0.5, 150); 
+            speed = 6 + Math.min(score / 50, 5); // 速度逐渐增加
+          }
+          
+          // 更新玩家位置
+          player.style.transform = `translate(${playerX}px, -${playerY}px)`;
+        }
+        
+        animationFrameId = requestAnimationFrame(updateGameLoop);
+      }
+
+      function spawnObstacle() {
+        const obsEl = document.createElement('div');
+        obsEl.className = 'game-obstacle';
+        const width = 30;
+        // 从右边生成
+        const startX = gameContainer.offsetWidth;
+        obsEl.style.transform = `translateX(${startX}px)`;
+        obstaclesContainer.appendChild(obsEl);
+        
+        obstacles.push({
+          element: obsEl,
+          x: startX,
+          width: width,
+          passed: false
+        });
+      }
+
+      function gameOver() {
+        gameState = 'over';
+        player.style.background = '#555';
+        player.style.boxShadow = 'none';
+        finalScoreSpan.textContent = score;
+        
+        // 如果超过777分，来个特殊提示
+        if (score >= 777) {
+          gameOverPanel.querySelector('h3').textContent = "太强了！你超越了今汐大人！";
+          gameOverPanel.querySelector('h3').style.color = "#2affd0";
+        } else {
+          gameOverPanel.querySelector('h3').textContent = "挑战结束";
+          gameOverPanel.querySelector('h3').style.color = "#ff7eb3";
+        }
+        
+        gameOverPanel.classList.add('show');
+      }
+
+      // 重新开始
+      restartBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        resetGame();
+      });
+
+      // 监听窗口大小变化，如果当前是游戏页，重置以适配
+      window.addEventListener('resize', () => {
+        if (currentPage === 6 && gameState !== 'over') {
+          // 简单处理，防止生成在半空
+          playerX = 100;
+          obstacles.forEach(obs => obs.element.remove());
+          obstacles = [];
+          player.style.transform = `translate(100px, 0)`;
+          playerY = 0;
+          velocityY = 0;
+        }
+      });
+
+      // 初始化游戏
+      resetGame();
+    })();
+  </script>
+</body>
+</html>
