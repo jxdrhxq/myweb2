@@ -409,6 +409,7 @@
     }
 
     /* ===== 第3页：地图与干员 ===== */
+    /* 修改了地图卡片的样式，使其容纳图片 */
     .map-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -420,30 +421,45 @@
       background: linear-gradient(145deg, #0a121c, #071019);
       border: 1px solid #1e3a4b;
       border-radius: 1.8rem;
-      padding: 1.8rem;
-      transition: transform 0.2s, border-color 0.2s;
+      overflow: hidden; /* 让图片贴合圆角 */
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
       position: relative;
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .map-card:hover {
       border-color: #2affd0;
       transform: translateY(-4px);
+      box-shadow: 0 10px 30px -10px rgba(42, 255, 208, 0.2);
     }
 
-    .map-card::after {
-      content: '';
-      position: absolute;
-      top: -40%;
-      right: -20%;
-      width: 160px;
-      height: 160px;
-      background: radial-gradient(circle, rgba(42, 255, 208, 0.08), transparent 70%);
-      pointer-events: none;
+    /* 新增图片容器 */
+    .map-image-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .map-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .map-card:hover .map-image-wrapper img {
+      transform: scale(1.05);
+    }
+
+    /* 地图文字信息容器 */
+    .map-content {
+      padding: 1.5rem 1.6rem;
     }
 
     .map-card h4 {
-      font-size: 1.6rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: #fff;
       margin-bottom: 0.4rem;
@@ -455,7 +471,7 @@
     .map-card .map-meta {
       color: #7a96ad;
       font-size: 0.9rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.8rem;
     }
 
     .map-card .map-desc {
@@ -1114,7 +1130,6 @@
       cursor: pointer;
     }
 
-    /* 游戏画布（JS动态绘制或DOM控制） */
     .game-ground {
       position: absolute;
       bottom: 0;
@@ -1504,10 +1519,34 @@
             <div class="tagline"><span>航天基地 · 零号大坝</span><span class="badge">⚡ 疾风主场</span></div>
           </div>
         </div>
+        
+        <!-- 修改：增加了图片展示 -->
         <div class="map-grid">
-          <div class="map-card"><h4>🚀 航天基地</h4><div class="map-meta">专精地图 · 中远距离交火</div><div class="map-desc">广阔地形与高台点位，非常适合狙击手发挥。配合QJB201形成远近双重压制。</div></div>
-          <div class="map-card"><h4>🏗️ 零号大坝</h4><div class="map-meta">专精地图 · 机动压制</div><div class="map-desc">复杂的掩体与快速转移路线，完美契合疾风的高机动特性。</div></div>
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <!-- 【请替换】此处填写 P大坝 的图片路径，支持jpg/png/webp -->
+              <img src="/myweb2/P大坝.jpg" alt="零号大坝地图">
+            </div>
+            <div class="map-content">
+              <h4>🏗️ 零号大坝</h4>
+              <div class="map-meta">专精地图 · 机动压制</div>
+              <div class="map-desc">复杂的掩体与快速转移路线，完美契合疾风的高机动特性。配合QJB201，能轻易压制大坝上的敌人。</div>
+            </div>
+          </div>
+          
+          <div class="map-card">
+            <div class="map-image-wrapper">
+              <!-- 【请替换】此处填写 P航天 的图片路径，支持jpg/png/webp -->
+              <img src="/myweb2/P航天.webp" alt="航天基地地图">
+            </div>
+            <div class="map-content">
+              <h4>🚀 航天基地</h4>
+              <div class="map-meta">专精地图 · 中远距离交火</div>
+              <div class="map-desc">广阔地形与高台点位，非常适合狙击手发挥。在这里，今汐大人的狙击命中率高达99.2%。</div>
+            </div>
+          </div>
         </div>
+
         <div class="operator-full">
           <div class="operator-header"><div class="operator-icon">⚡</div><h3>疾风 <small>主战干员</small></h3></div>
           <div class="operator-desc">战场上的闪电，以极限速度穿梭于火线。依靠高机动与瞬间爆发主导战局。</div>
@@ -1587,8 +1626,8 @@
           <h2>✨ 永恒 <span>瞬间</span> ✨</h2>
           <div class="sub">与害羞7的珍贵合影 · 压轴珍藏</div>
           <div class="photo-frame">
-            <!-- 【注意】请将下面的 src 替换为您合照的实际路径 -->
-            <img id="finalPhoto" src="/myweb2/P7.jpg" alt="与害羞7的合照" title="点击有爱心特效">
+            <!-- 【请替换】此处填写合照的实际路径，支持jpg/png/webp -->
+            <img id="finalPhoto" src="合照的路径.jpg" alt="与害羞7的合照" title="点击有爱心特效">
           </div>
           <div class="heart-meter">
             <div class="heart-meter-label"><span>💖 心动值 / 追星成功度</span><span>100% MAX</span></div>
@@ -1676,10 +1715,6 @@
       let currentPage = 0;
       const totalPages = pages.length;
 
-      // 防止滑动的变量
-      let startX = 0;
-      let startY = 0;
-
       function goToPage(index) {
         if (index < 0 || index >= totalPages) return;
         currentPage = index;
@@ -1715,13 +1750,14 @@
       });
 
       // ===== 照片画廊 =====
-           const photoUrls = [
-        "/myweb2/P1.jpg", 
-        "/myweb2/P2.jpg",
-        "/myweb2/P3.jpg", 
-        "/myweb2/P4.jpg",
-        "/myweb2/P5.jpg", 
-        "/myweb2/P6.jpg" 
+      // 【重要提示】请将这里的路径替换为您下载好的前6张害羞7单人的照片路径（支持 webp）
+      const photoUrls = [
+        "图片1的路径.jpg", // 对应第一张（粉色裙子比耶）
+        "图片2的路径.jpg", // 对应第二张（青绿色头发拿镜子）
+        "图片3的路径.jpg", // 对应第三张（青绿色头发特写）
+        "图片4的路径.jpg", // 对应第四张（粉色猫耳星星）
+        "图片5的路径.jpg", // 对应第五张（白裙蝴蝶结项链）
+        "图片6的路径.jpg"  // 对应第六张（拿应援扇）
       ];
 
       const galleryImage = document.getElementById('galleryImage');
@@ -1873,22 +1909,20 @@
       
       // 物理参数
       const GRAVITY = 0.8;
-      const JUMP_MULTIPLIER = 0.35; // 蓄力时间转速度
+      const JUMP_MULTIPLIER = 0.35;
       
       let playerX = 100;
-      let playerY = 0; // 基于底部的高度
+      let playerY = 0; 
       let velocityY = 0;
       let playerWidth = 40;
       let playerHeight = 40;
       
-      let obstacles = []; // {element, x, width}
+      let obstacles = []; 
       let speed = 6;
       let spawnTimer = 0;
 
-      // 初始化/重置游戏
       function resetGame() {
         cancelAnimationFrame(animationFrameId);
-        
         gameState = 'ready';
         score = 0;
         playerX = 100;
@@ -1912,11 +1946,9 @@
         jumpBtn.textContent = '按住蓄力';
         jumpBtn.classList.remove('pressing');
         
-        // 确保每次重置后都能重新绑定事件
         updateGameLoop();
       }
 
-      // 开始蓄力
       function startCharge(e) {
         if (e) e.preventDefault();
         if (gameState === 'over' || gameState === 'jumping') return;
@@ -1932,7 +1964,6 @@
         jumpBtn.textContent = '蓄力中...';
       }
 
-      // 结束蓄力并跳跃
       function endCharge(e) {
         if (e) e.preventDefault();
         if (!isCharging) return;
@@ -1940,24 +1971,20 @@
         jumpBtn.classList.remove('pressing');
         
         let holdTime = Date.now() - chargeStartTime;
-        // 限制最大蓄力时间 1000ms
         if (holdTime > 1000) holdTime = 1000;
         chargePower = holdTime;
         
-        // 赋予向上速度 (蓄力时间越长，跳得越高)
         velocityY = chargePower * JUMP_MULTIPLIER;
         
         gameState = 'jumping';
         jumpBtn.textContent = '按住蓄力';
       }
 
-      // 绑定按钮事件 (鼠标+触摸)
       jumpBtn.addEventListener('mousedown', startCharge);
       jumpBtn.addEventListener('touchstart', startCharge, {passive: false});
       document.addEventListener('mouseup', endCharge);
       document.addEventListener('touchend', endCharge);
       
-      // 也可以点击整个游戏区域蓄力(体验更好)，但防止和跳转冲突，只监听游戏容器内部
       gameContainer.addEventListener('mousedown', (e) => {
         if(e.target === gameContainer || e.target.classList.contains('game-ground')) {
           startCharge(e);
@@ -1971,16 +1998,11 @@
       gameContainer.addEventListener('mouseup', endCharge);
       gameContainer.addEventListener('touchend', endCharge);
 
-      // 游戏主循环
       function updateGameLoop() {
         if (gameState === 'playing' || gameState === 'jumping') {
-          
-          // 1. 处理跳跃物理
           if (gameState === 'jumping') {
             playerY += velocityY;
             velocityY -= GRAVITY;
-            
-            // 落地检测
             if (playerY <= 0) {
               playerY = 0;
               velocityY = 0;
@@ -1988,8 +2010,6 @@
             }
           }
           
-          // 2. 移动障碍物 (背景向左移动)
-          // 为了营造跳跃感，如果跳得高，移动慢一点
           let currentSpeed = speed;
           if (playerY > 50) currentSpeed = speed * 0.6; 
           
@@ -1998,44 +2018,36 @@
             obs.x -= currentSpeed;
             obs.element.style.transform = `translateX(${obs.x}px)`;
             
-            // 碰撞检测 (简单的矩形碰撞)
-            // 玩家和障碍物都在地面上，且Y坐标接近0
-            if (playerY < 30) { // 如果跳得够高，可以越过
+            if (playerY < 30) { 
               let playerRight = playerX + playerWidth;
               let obsRight = obs.x + obs.width;
               if (playerX < obsRight && playerRight > obs.x) {
-                // 碰撞了！
                 gameOver();
                 return;
               }
             }
             
-            // 越过了障碍物，加分
             if (obs.x < -50 && !obs.passed) {
               obs.passed = true;
-              score += 7; // 每次加7分
+              score += 7; 
               gameScoreBoard.textContent = `分数: ${score}`;
             }
             
-            // 移除屏幕外的障碍物
             if (obs.x < -100) {
               obs.element.remove();
               obstacles.splice(i, 1);
             }
           }
           
-          // 3. 生成新障碍物
           spawnTimer -= currentSpeed;
           if (spawnTimer <= 0) {
             spawnObstacle();
-            // 随机间隔，且分数越高间隔越短，速度越快
             let baseInterval = 350;
             let randomInterval = Math.random() * 250;
             spawnTimer = baseInterval + randomInterval - Math.min(score * 0.5, 150); 
-            speed = 6 + Math.min(score / 50, 5); // 速度逐渐增加
+            speed = 6 + Math.min(score / 50, 5); 
           }
           
-          // 更新玩家位置
           player.style.transform = `translate(${playerX}px, -${playerY}px)`;
         }
         
@@ -2046,7 +2058,6 @@
         const obsEl = document.createElement('div');
         obsEl.className = 'game-obstacle';
         const width = 30;
-        // 从右边生成
         const startX = gameContainer.offsetWidth;
         obsEl.style.transform = `translateX(${startX}px)`;
         obstaclesContainer.appendChild(obsEl);
@@ -2065,7 +2076,6 @@
         player.style.boxShadow = 'none';
         finalScoreSpan.textContent = score;
         
-        // 如果超过777分，来个特殊提示
         if (score >= 777) {
           gameOverPanel.querySelector('h3').textContent = "太强了！你超越了今汐大人！";
           gameOverPanel.querySelector('h3').style.color = "#2affd0";
@@ -2077,16 +2087,13 @@
         gameOverPanel.classList.add('show');
       }
 
-      // 重新开始
       restartBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         resetGame();
       });
 
-      // 监听窗口大小变化，如果当前是游戏页，重置以适配
       window.addEventListener('resize', () => {
         if (currentPage === 6 && gameState !== 'over') {
-          // 简单处理，防止生成在半空
           playerX = 100;
           obstacles.forEach(obs => obs.element.remove());
           obstacles = [];
@@ -2096,7 +2103,6 @@
         }
       });
 
-      // 初始化游戏
       resetGame();
     })();
   </script>
