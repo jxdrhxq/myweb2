@@ -265,7 +265,7 @@
     .stat-list {
       display: flex;
       flex-direction: column;
-      gap: 0.8rem; /* 稍微调小了间距，容纳更多信息 */
+      gap: 0.8rem;
     }
 
     .stat-item {
@@ -294,7 +294,7 @@
       border: 1px solid rgba(42, 255, 208, 0.3);
       word-break: break-all;
       text-align: right;
-      font-family: monospace; /* ID用等宽字体更好看 */
+      font-family: monospace;
     }
 
     .stat-value.name-val {
@@ -954,6 +954,53 @@
       border-radius: 10px;
     }
 
+    /* 照片评分功能样式 */
+    .rating-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 1rem;
+      background: rgba(255, 126, 179, 0.05);
+      border: 1px dashed rgba(255, 126, 179, 0.3);
+      border-radius: 30px;
+      padding: 0.6rem 1.5rem;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .rating-stars {
+      display: flex;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .star {
+      font-size: 1.6rem;
+      color: #3a2235;
+      transition: color 0.2s, transform 0.1s;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .star.active {
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+    }
+
+    .star:hover {
+      transform: scale(1.2);
+    }
+
+    .rating-text {
+      font-size: 0.9rem;
+      color: #ffc4dc;
+      font-weight: 600;
+      min-width: 80px;
+      text-align: left;
+    }
+
     .moe-test-section {
       margin-top: 1.8rem;
       background: rgba(8, 14, 20, 0.8);
@@ -1081,7 +1128,7 @@
       line-height: 1.7;
     }
 
-    /* ===== 第6页：合照 ===== */
+    /* ===== 第6页：双合照 ===== */
     .final-page {
       text-align: center;
       position: relative;
@@ -1106,10 +1153,17 @@
       font-size: 1rem;
     }
 
+    /* 改为两列并排布局 */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 0 auto;
+      max-width: 1000px;
+    }
+
     .photo-frame {
       position: relative;
-      max-width: 600px;
-      margin: 0 auto;
       border-radius: 1.8rem;
       padding: 6px;
       background: linear-gradient(45deg, #2affd0, #ff7eb3, #2affd0);
@@ -1126,7 +1180,9 @@
 
     .photo-frame img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 4 / 3; /* 保持照片的横竖比例 */
       display: block;
       border-radius: 1.4rem;
       cursor: pointer;
@@ -1134,11 +1190,12 @@
     }
 
     .photo-frame img:hover {
-      transform: scale(1.01);
+      transform: scale(1.02);
     }
 
+    /* 调整下方的进度条和文案宽度适配 */
     .heart-meter {
-      max-width: 600px;
+      max-width: 1000px;
       margin: 1.5rem auto 0;
       background: rgba(8, 14, 20, 0.8);
       border: 1px solid #3a2235;
@@ -1177,7 +1234,7 @@
     }
 
     .final-quote {
-      max-width: 600px;
+      max-width: 1000px;
       margin: 1.2rem auto 0;
       background: rgba(255, 126, 179, 0.08);
       border-left: 4px solid #ff7eb3;
@@ -1525,6 +1582,11 @@
       .cosplay-hero { padding: 1.5rem; gap: 1.2rem; }
       .cosplay-avatar { width: 100px; height: 100px; font-size: 3.2rem; }
       .cosplay-info h2 { font-size: 1.9rem; }
+      
+      /* 手机端照片网格改为单列 */
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 520px) {
@@ -1539,6 +1601,9 @@
       .game-btn { padding: 0.6rem 1.5rem; font-size: 1rem; }
       .combo-text { font-size: 2rem; }
       .video-preview h4 { font-size: 1.5rem; }
+      .rating-section { padding: 0.6rem 1rem; }
+      .star { font-size: 1.3rem; }
+      .rating-text { font-size: 0.8rem; min-width: 60px; }
     }
   </style>
 </head>
@@ -1582,7 +1647,7 @@
             </div>
           </div>
 
-          <!-- 新增的账号信息面板 -->
+          <!-- 账号信息面板 -->
           <div class="info-panel">
             <h2><i>🎮</i> 三角洲账号</h2>
             <div class="stat-list">
@@ -1615,7 +1680,7 @@
             </div>
           </div>
           
-          <!-- 常驻战区面板移到了下面占满宽度或者缩短排版 -->
+          <!-- 常驻战区面板 -->
           <div class="info-panel" style="grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 1rem;">
             <h2 style="margin-bottom: 0; border-left: none; padding-left: 0;"><i>🗺️</i> 常驻战区</h2>
             <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
@@ -1757,12 +1822,25 @@
         </div>
 
         <div class="gallery-section">
-          <div class="gallery-header"><h3>📸 近期照片</h3><span style="font-size:0.8rem; color:#7a96ad;">点击照片有惊喜 · 左右切换</span></div>
+          <div class="gallery-header"><h3>📸 近期照片</h3><span style="font-size:0.8rem; color:#7a96ad;">左右切换 · 点击下方星星评分</span></div>
           <div class="gallery-container">
             <button class="gallery-nav" id="prevPhoto">←</button>
             <div class="gallery-viewport" id="photoViewport"><img class="gallery-img" id="galleryImage" src="" alt="害羞7的近期照片"></div>
             <button class="gallery-nav" id="nextPhoto">→</button>
           </div>
+          
+          <!-- 照片评分功能 -->
+          <div class="rating-section" id="ratingSection">
+            <div class="rating-stars" id="ratingStars">
+              <span class="star" data-value="1">★</span>
+              <span class="star" data-value="2">★</span>
+              <span class="star" data-value="3">★</span>
+              <span class="star" data-value="4">★</span>
+              <span class="star" data-value="5">★</span>
+            </div>
+            <div class="rating-text" id="ratingText">暂无评分</div>
+          </div>
+          
           <div class="gallery-dots" id="galleryDots"></div>
         </div>
         <div class="moe-test-section">
@@ -1786,14 +1864,24 @@
         </div>
       </section>
 
-      <!-- ========== 第6页：压轴合照 ========== -->
+      <!-- ========== 第6页：压轴合照（双图版本） ========== -->
       <section class="page" id="page-5">
         <div class="final-page">
           <h2>✨ 永恒 <span>瞬间</span> ✨</h2>
           <div class="sub">与害羞7的珍贵合影 · 压轴珍藏</div>
-          <div class="photo-frame">
-            <img id="finalPhoto" src="/myweb2/P8.jpg" alt="与害羞7的合照" title="点击有爱心特效">
+          
+          <!-- 双图网格 -->
+          <div class="photo-grid">
+            <!-- 第一张合照 -->
+            <div class="photo-frame">
+              <img id="finalPhoto1" src="/myweb2/P8.jpg" alt="与害羞7的合照1" title="点击有爱心特效">
+            </div>
+            <!-- 第二张合照（新加的小黄鸡打码版） -->
+            <div class="photo-frame">
+              <img id="finalPhoto2" src="/myweb2/P9.jpg" alt="与害羞7的合照2" title="点击有爱心特效">
+            </div>
           </div>
+
           <div class="heart-meter">
             <div class="heart-meter-label"><span>💖 心动值 / 追星成功度</span><span>100% MAX</span></div>
             <div class="heart-meter-bg"><div class="heart-meter-fill"></div></div>
@@ -1862,6 +1950,8 @@
       <ul style="margin-top: 8px; padding-left: 20px; color: #b6d0e6;">
         <li>按下键盘 <code>J</code> 键，能力标签会闪亮</li>
         <li>第5页增加了视频播放，可以点击视频下方的演示模式查看特效！</li>
+        <li>第5页的照片现在可以点击星星打分啦！</li>
+        <li>第6页新增了“小黄鸡”打码的第二张合影，点击照片有爱心雨！</li>
         <li>第7页藏着一个小游戏，快来挑战今汐大人的777分记录吧！</li>
       </ul>
     </div>
@@ -1964,7 +2054,7 @@
         });
       }
 
-      // ===== 照片画廊 =====
+      // ===== 照片画廊与评分功能 =====
       const photoUrls = [
         "/myweb2/P1.jpg",
         "/myweb2/P2.jpg",
@@ -1978,7 +2068,11 @@
       const prevPhotoBtn = document.getElementById('prevPhoto');
       const nextPhotoBtn = document.getElementById('nextPhoto');
       const galleryDotsContainer = document.getElementById('galleryDots');
+      const stars = document.querySelectorAll('.star');
+      const ratingText = document.getElementById('ratingText');
+      
       let currentPhotoIndex = 0;
+      let photoRatings = JSON.parse(localStorage.getItem('photoRatings')) || [0, 0, 0, 0, 0, 0];
 
       photoUrls.forEach((_, i) => {
         const dot = document.createElement('div');
@@ -1987,21 +2081,72 @@
         galleryDotsContainer.appendChild(dot);
       });
 
+      function updateStars() {
+        const rating = photoRatings[currentPhotoIndex] || 0;
+        stars.forEach((star, index) => {
+          if (index < rating) star.classList.add('active');
+          else star.classList.remove('active');
+        });
+
+        if (rating > 0) {
+          ratingText.textContent = `已评：${rating} 星`;
+          ratingText.style.color = '#ffd700';
+        } else {
+          ratingText.textContent = '暂无评分';
+          ratingText.style.color = '#ffc4dc';
+        }
+      }
+
       function showPhoto(index) {
         if (index < 0) index = photoUrls.length - 1;
         if (index >= photoUrls.length) index = 0;
         currentPhotoIndex = index;
+        
         galleryImage.style.opacity = '0';
         setTimeout(() => {
           galleryImage.src = photoUrls[index];
           galleryImage.onload = () => galleryImage.style.opacity = '1';
         }, 150);
+        
         document.querySelectorAll('.gallery-dot').forEach((dot, i) => dot.classList.toggle('active', i === index));
+        updateStars();
       }
 
       showPhoto(0);
       prevPhotoBtn.addEventListener('click', () => showPhoto(currentPhotoIndex - 1));
       nextPhotoBtn.addEventListener('click', () => showPhoto(currentPhotoIndex + 1));
+
+      stars.forEach(star => {
+        star.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const value = parseInt(this.getAttribute('data-value'));
+          photoRatings[currentPhotoIndex] = value;
+          localStorage.setItem('photoRatings', JSON.stringify(photoRatings));
+          updateStars();
+          
+          const rect = this.getBoundingClientRect();
+          for (let i = 0; i < 3; i++) {
+            setTimeout(() => {
+              const spark = document.createElement('span');
+              spark.textContent = '✨';
+              spark.style.position = 'fixed';
+              spark.style.left = (rect.left + rect.width/2) + 'px';
+              spark.style.top = (rect.top + rect.height/2) + 'px';
+              spark.style.fontSize = '1rem';
+              spark.style.pointerEvents = 'none';
+              spark.style.zIndex = '9999';
+              spark.style.transition = 'all 0.6s ease-out';
+              spark.style.opacity = '1';
+              document.body.appendChild(spark);
+              requestAnimationFrame(() => {
+                spark.style.transform = `translate(${(Math.random() - 0.5) * 60}px, ${-30 - Math.random() * 40}px)`;
+                spark.style.opacity = '0';
+              });
+              setTimeout(() => spark.remove(), 600);
+            }, i * 40);
+          }
+        });
+      });
 
       function createHearts(e, count = 6) {
         for (let i = 0; i < count; i++) {
@@ -2026,11 +2171,16 @@
         }
       }
 
+      // 画廊点击爱心
       document.getElementById('photoViewport').addEventListener('click', function(e) {
         createHearts(e, 5);
       });
 
-      document.getElementById('finalPhoto').addEventListener('click', function(e) {
+      // 第6页的两张合照都加上爱心点击事件
+      document.getElementById('finalPhoto1').addEventListener('click', function(e) {
+        createHearts(e, 15); 
+      });
+      document.getElementById('finalPhoto2').addEventListener('click', function(e) {
         createHearts(e, 15); 
       });
 
