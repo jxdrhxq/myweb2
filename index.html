@@ -1272,11 +1272,11 @@
       text-shadow: 0 0 10px rgba(255,126,179,0.5);
     }
 
-    /* 新增：背景音乐按钮 */
+    /* 背景音乐按钮 - 移到了左上角 */
     .bgm-control {
       position: absolute;
       top: 10px;
-      right: 0;
+      left: 0;
       background: rgba(255, 126, 179, 0.15);
       border: 1px solid #ff7eb3;
       color: #ffc4dc;
@@ -1630,7 +1630,7 @@
       .rating-section { padding: 0.6rem 1rem; }
       .star { font-size: 1.3rem; }
       .rating-text { font-size: 0.8rem; min-width: 60px; }
-      .bgm-control { width: 35px; height: 35px; font-size: 1rem; }
+      .bgm-control { width: 35px; height: 35px; font-size: 1rem; top: 0; }
     }
   </style>
 </head>
@@ -1688,7 +1688,7 @@
               </div>
             </div>
             <div class="note-box">
-              💬 备注：跟我打游戏要说普通话，不然我听不懂
+              💬 注意：跟我打游戏要说普通话，不然我听不懂
             </div>
           </div>
 
@@ -1905,7 +1905,7 @@
             </div>
             <!-- 第二张合照（新加的小黄鸡打码版） -->
             <div class="photo-frame">
-              <img id="finalPhoto2" src="/myweb2/P9.jpg" alt="与害羞7的合照2" title="点击有爱心特效">
+              <img id="finalPhoto2" src="/myweb/P9.jpg" alt="与害羞7的合照2" title="点击有爱心特效">
             </div>
           </div>
 
@@ -1922,13 +1922,13 @@
       <!-- ========== 第7页：跳一跳小游戏 ========== -->
       <section class="page" id="page-6">
         <div class="game-page">
-          <!-- 背景音乐控制按钮 -->
+          <!-- 背景音乐控制按钮（已移至左上角） -->
           <div class="bgm-control" id="bgmToggle" title="播放/暂停背景音乐">🎵</div>
           
           <h2>🎮 极速 <span>跳一跳</span></h2>
           <div class="sub">今汐大人得了777分，你能得几分？</div>
           
-          <!-- 游戏背景音乐（请在此处替换为您准备好的音乐文件路径） -->
+          <!-- 游戏背景音乐 -->
           <audio id="bgMusic" loop>
             <source src="/myweb2/音频.mp3" type="audio/mpeg">
           </audio>
@@ -1984,10 +1984,10 @@
       </div>
       <ul style="margin-top: 8px; padding-left: 20px; color: #b6d0e6;">
         <li>按下键盘 <code>J</code> 键，能力标签会闪亮</li>
-        <li>第5页可以点击视频下方的演示模式查看特效！</li>
-        <li>第5页的照片可以点击星星打分啦！</li>
-        <li>第6页两张合影，点击照片有爱心雨！</li>
-        <li>第7页藏着一个小游戏，点击右上角的🎵可以听背景音乐！</li>
+        <li>第5页增加了视频播放，可以点击视频下方的演示模式查看特效！</li>
+        <li>第5页的照片现在可以点击星星打分啦！</li>
+        <li>第6页新增了“小黄鸡”打码的第二张合影，点击照片有爱心雨！</li>
+        <li>第7页藏着一个小游戏，点击左上角的🎵可以听背景音乐！</li>
       </ul>
     </div>
   </main>
@@ -2032,7 +2032,7 @@
         if (bgMusic) {
           if (index === 6) {
             bgMusic.play().catch(e => {
-              console.log('浏览器限制了自动播放，请点击右上角🎵开启');
+              console.log('浏览器限制了自动播放，请点击左上角🎵开启');
             });
           } else {
             bgMusic.pause();
