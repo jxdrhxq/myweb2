@@ -265,7 +265,7 @@
     .stat-list {
       display: flex;
       flex-direction: column;
-      gap: 0.95rem;
+      gap: 0.8rem; /* 稍微调小了间距，容纳更多信息 */
     }
 
     .stat-item {
@@ -273,23 +273,46 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
-      padding-bottom: 0.5rem;
-      font-size: 0.98rem;
+      padding-bottom: 0.45rem;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+      gap: 5px;
     }
 
     .stat-label {
       color: #8fa5bc;
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .stat-value {
       font-weight: 700;
       color: #f0f9ff;
       background: rgba(42, 255, 208, 0.1);
-      padding: 0.18rem 0.95rem;
+      padding: 0.15rem 0.85rem;
       border-radius: 30px;
       border: 1px solid rgba(42, 255, 208, 0.3);
-      white-space: nowrap;
+      word-break: break-all;
+      text-align: right;
+      font-family: monospace; /* ID用等宽字体更好看 */
+    }
+
+    .stat-value.name-val {
+      font-family: inherit;
+      color: #ffb0d0;
+      background: rgba(255, 126, 179, 0.1);
+      border-color: rgba(255, 126, 179, 0.3);
+    }
+
+    .note-box {
+      margin-top: auto;
+      padding-top: 0.8rem;
+      font-size: 0.8rem;
+      color: #ffb0d0;
+      line-height: 1.4;
+      text-align: center;
+      border-top: 1px dashed rgba(255, 126, 179, 0.2);
+      font-style: italic;
     }
 
     .weapon-highlight {
@@ -753,7 +776,7 @@
       color: #ffb0d0;
     }
 
-    /* 新增：视频展示板块 */
+    /* 视频展示板块 */
     .video-section {
       margin-top: 1.8rem;
       background: rgba(8, 14, 20, 0.8);
@@ -793,7 +816,6 @@
       background: #000;
     }
 
-    /* 如果没有视频源，展示一个动态预览特效 */
     .video-preview {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -1267,7 +1289,6 @@
       transition: opacity 0.3s;
     }
 
-    /* 连击文字特效 */
     .combo-text {
       position: absolute;
       top: 30%;
@@ -1551,7 +1572,7 @@
         </div>
 
         <div class="info-grid">
-          <div class="info-panel">
+          <div class="info-panel" style="grid-column: span 1;">
             <h2><i>📋</i> 档案</h2>
             <div class="stat-list">
               <div class="stat-item"><span class="stat-label">代号</span><span class="stat-value">今汐大人</span></div>
@@ -1560,6 +1581,26 @@
               <div class="stat-item"><span class="stat-label">惯用干员</span><span class="stat-value">疾风</span></div>
             </div>
           </div>
+
+          <!-- 新增的账号信息面板 -->
+          <div class="info-panel">
+            <h2><i>🎮</i> 三角洲账号</h2>
+            <div class="stat-list">
+              <div class="stat-item">
+                <span class="stat-label">游戏昵称</span>
+                <span class="stat-value name-val">家有此7</span>
+              </div>
+              <div class="stat-item" style="border-bottom: none; padding-bottom: 0;">
+                <span class="stat-label">游戏 ID</span>
+                <span class="stat-value" style="font-size: 0.8rem;">2785340109580069367</span>
+              </div>
+            </div>
+            <div class="note-box">
+              💬 备注：跟我打游戏要说普通话，不然我听不懂
+            </div>
+          </div>
+
+          <!-- 武器 & 狙击面板 -->
           <div class="info-panel weapon-highlight">
             <h2><i>🔫</i> 武器 & 狙击</h2>
             <div class="stat-list">
@@ -1573,9 +1614,11 @@
               <div class="spec-bar-bg" style="margin-top:6px;"><div class="spec-bar-fill" style="--target:96%; width:96%;"></div></div>
             </div>
           </div>
-          <div class="info-panel">
-            <h2><i>🗺️</i> 常驻战区</h2>
-            <div class="map-list">
+          
+          <!-- 常驻战区面板移到了下面占满宽度或者缩短排版 -->
+          <div class="info-panel" style="grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 1rem;">
+            <h2 style="margin-bottom: 0; border-left: none; padding-left: 0;"><i>🗺️</i> 常驻战区</h2>
+            <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
               <div class="map-item"><span class="map-icon">🚀</span><span class="map-name">航天基地</span><span class="map-tag">专精</span></div>
               <div class="map-item"><span class="map-icon">🏗️</span><span class="map-name">零号大坝</span><span class="map-tag">专精</span></div>
             </div>
@@ -1630,7 +1673,6 @@
         <div class="map-grid">
           <div class="map-card">
             <div class="map-image-wrapper">
-              <!-- 【请替换】此处填写 P大坝 的图片路径，支持jpg/png/webp -->
               <img src="/myweb2/P大坝.jpg" alt="零号大坝地图">
             </div>
             <div class="map-content">
@@ -1642,7 +1684,6 @@
           
           <div class="map-card">
             <div class="map-image-wrapper">
-              <!-- 【请替换】此处填写 P航天 的图片路径，支持jpg/png/webp -->
               <img src="/myweb2/P航天.webp" alt="航天基地地图">
             </div>
             <div class="map-content">
@@ -1697,20 +1738,16 @@
           </div>
         </div>
 
-        <!-- 新增：视频介绍板块 -->
         <div class="video-section">
           <div class="video-header">
             <h3>🎬 害羞7 · 专属视频</h3>
             <span style="font-size:0.8rem; color:#7a96ad;">点击播放按钮观看</span>
           </div>
           <div class="video-wrapper">
-            <!-- 【请替换】将 video 标签内的 src 替换为您本地的害羞7视频文件（如：xiumi_video.mp4） -->
-            <!-- 如果没有视频文件，默认展示动态占位图特效 -->
             <video id="cosplayVideo" controls poster="" style="display:none;">
               <source src="/myweb2/视频.mp4" type="video/mp4">
               您的浏览器不支持视频播放。
             </video>
-            <!-- 占位动态特效（有视频时通过JS隐藏） -->
             <div class="video-preview" id="videoPreview">
               <h4>🌸 害羞7 🌸</h4>
               <p>（视频占位中，请替换真实视频源）</p>
@@ -1755,7 +1792,6 @@
           <h2>✨ 永恒 <span>瞬间</span> ✨</h2>
           <div class="sub">与害羞7的珍贵合影 · 压轴珍藏</div>
           <div class="photo-frame">
-            <!-- 【请替换】此处填写合照的实际路径，支持jpg/png/webp -->
             <img id="finalPhoto" src="/myweb2/P8.jpg" alt="与害羞7的合照" title="点击有爱心特效">
           </div>
           <div class="heart-meter">
@@ -1777,17 +1813,13 @@
           <div class="game-container" id="gameContainer">
             <div class="game-ground"></div>
             <div class="game-score-board" id="gameScoreBoard">分数: 0</div>
-            <!-- 连击文字特效 -->
             <div class="combo-text" id="comboText">疾风连击!</div>
             
             <div class="game-tip" id="gameTip">按住下方按钮蓄力，松开跳跃</div>
             
-            <!-- 游戏对象 -->
             <div class="game-box" id="player"></div>
-            <!-- 障碍物动态生成 -->
             <div id="obstaclesContainer"></div>
 
-            <!-- 游戏结束面板 -->
             <div class="game-over" id="gameOverPanel">
               <h3>挑战结束</h3>
               <p>你的得分：<span id="finalScore">0</span> 分</p>
@@ -1796,7 +1828,6 @@
           </div>
 
           <div class="game-controls">
-            <!-- 按钮负责蓄力 -->
             <button class="game-btn" id="jumpBtn">按住蓄力</button>
           </div>
         </div>
@@ -1862,7 +1893,6 @@
         prevBtn.disabled = index === 0;
         nextBtn.disabled = index === totalPages - 1;
         
-        // 切换页面时暂停视频
         const video = document.getElementById('cosplayVideo');
         if (video && index !== 4) {
           video.pause();
@@ -1892,30 +1922,24 @@
       const videoPreview = document.getElementById('videoPreview');
       const fakePlayBtn = document.getElementById('fakePlayBtn');
 
-      // 如果视频源加载成功，隐藏占位图并显示视频
       if (cosplayVideo) {
-        // 尝试加载视频
         cosplayVideo.addEventListener('loadeddata', function() {
           if (videoPreview) videoPreview.style.display = 'none';
           cosplayVideo.style.display = 'block';
         });
-        // 如果加载失败（比如没填路径），保持占位图
         cosplayVideo.addEventListener('error', function() {
           cosplayVideo.style.display = 'none';
           if (videoPreview) videoPreview.style.display = 'flex';
         });
-        // 如果已经有就绪状态
         if (cosplayVideo.readyState >= 2) {
           if (videoPreview) videoPreview.style.display = 'none';
           cosplayVideo.style.display = 'block';
         }
       }
 
-      // 点击占位图的演示按钮，模拟播放（播放一个简单的粒子动画或特效）
       if (fakePlayBtn) {
         fakePlayBtn.addEventListener('click', function(e) {
           e.stopPropagation();
-          // 模拟播放特效：爱心飘落
           const rect = this.getBoundingClientRect();
           for (let i = 0; i < 20; i++) {
             setTimeout(() => {
@@ -1941,14 +1965,13 @@
       }
 
       // ===== 照片画廊 =====
-      // 【重要提示】请将这里的路径替换为您下载好的前6张害羞7单人的照片路径（支持 webp）
       const photoUrls = [
-        "/myweb2/P1.jpg", // 对应第一张（粉色裙子比耶）
-        "/myweb2/P2.jpg", // 对应第二张（青绿色头发拿镜子）
-        "/myweb2/P3.jpg", // 对应第三张（青绿色头发特写）
-        "/myweb2/P4.jpg", // 对应第四张（粉色猫耳星星）
-        "/myweb2/P5.jpg", // 对应第五张（白裙蝴蝶结项链）
-        "/myweb2/P6.jpg"  // 对应第六张（拿应援扇）
+        "/myweb2/P1.jpg",
+        "/myweb2/P2.jpg",
+        "/myweb2/P3.jpg",
+        "/myweb2/P4.jpg",
+        "/myweb2/P5.jpg",
+        "/myweb2/P6.jpg"
       ];
 
       const galleryImage = document.getElementById('galleryImage');
@@ -2080,7 +2103,7 @@
         }
       });
 
-      // ================= 第7页：跳一跳小游戏逻辑（含音效与连击） =================
+      // ================= 第7页：跳一跳小游戏逻辑 =================
       const gameContainer = document.getElementById('gameContainer');
       const player = document.getElementById('player');
       const gameScoreBoard = document.getElementById('gameScoreBoard');
@@ -2099,7 +2122,6 @@
       let chargePower = 0;
       let animationFrameId = null;
       
-      // 物理参数
       const GRAVITY = 0.8;
       const JUMP_MULTIPLIER = 0.35;
       
@@ -2112,12 +2134,9 @@
       let speed = 6;
       let spawnTimer = 0;
       
-      // 连击计数
       let comboCount = 0;
 
-      // ===== Web Audio API 动态音效生成 =====
       let audioCtx = null;
-      
       function initAudio() {
         if (!audioCtx) {
           audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -2127,50 +2146,36 @@
         }
       }
 
-      // 播放跳跃音效（短促的滑音）
       function playJumpSound(power) {
         if (!audioCtx) return;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        
         osc.type = 'sine';
-        // 蓄力越久，初始音调越高
         const startFreq = 400 + (power * 0.5);
         const endFreq = startFreq + 200;
-        
         osc.frequency.setValueAtTime(startFreq, audioCtx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + 0.1);
-        
         gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
-        
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        
         osc.start();
         osc.stop(audioCtx.currentTime + 0.15);
       }
 
-      // 播放得分音效（清脆的叮）
       function playScoreSound(isCombo = false) {
         if (!audioCtx) return;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        
         osc.type = 'triangle';
-        // 连击时音调更高
         osc.frequency.setValueAtTime(isCombo ? 1200 : 800, audioCtx.currentTime);
-        
         gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
-        
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        
         osc.start();
         osc.stop(audioCtx.currentTime + 0.2);
       }
-      // ===========================================
 
       function resetGame() {
         cancelAnimationFrame(animationFrameId);
@@ -2205,14 +2210,11 @@
       function startCharge(e) {
         if (e) e.preventDefault();
         if (gameState === 'over' || gameState === 'jumping') return;
-        
-        initAudio(); // 用户交互时初始化音频
-        
+        initAudio();
         if (gameState === 'ready') {
           gameState = 'playing';
           gameTip.style.opacity = '0';
         }
-        
         isCharging = true;
         chargeStartTime = Date.now();
         jumpBtn.classList.add('pressing');
@@ -2224,15 +2226,11 @@
         if (!isCharging) return;
         isCharging = false;
         jumpBtn.classList.remove('pressing');
-        
         let holdTime = Date.now() - chargeStartTime;
         if (holdTime > 1000) holdTime = 1000;
         chargePower = holdTime;
-        
         velocityY = chargePower * JUMP_MULTIPLIER;
-        
-        playJumpSound(chargePower); // 播放跳跃音效
-        
+        playJumpSound(chargePower);
         gameState = 'jumping';
         jumpBtn.textContent = '按住蓄力';
       }
@@ -2284,20 +2282,17 @@
               }
             }
             
-            // 成功跨过障碍物
             if (obs.x < -50 && !obs.passed) {
               obs.passed = true;
               score += 7; 
-              comboCount++; // 连击累加
-              
+              comboCount++; 
               gameScoreBoard.textContent = `分数: ${score}`;
-              playScoreSound(comboCount >= 3); // 播放得分音效
+              playScoreSound(comboCount >= 3);
               
-              // 连击特效触发
               if (comboCount > 0 && comboCount % 3 === 0) {
                 comboText.textContent = `⚡ 疾风连击 x${comboCount}！`;
                 comboText.classList.remove('show');
-                void comboText.offsetWidth; // 触发重绘
+                void comboText.offsetWidth; 
                 comboText.classList.add('show');
               }
             }
@@ -2341,7 +2336,7 @@
 
       function gameOver() {
         gameState = 'over';
-        comboCount = 0; // 重置连击
+        comboCount = 0;
         player.style.background = '#555';
         player.style.boxShadow = 'none';
         finalScoreSpan.textContent = score;
