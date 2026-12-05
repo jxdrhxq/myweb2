@@ -409,7 +409,6 @@
     }
 
     /* ===== 第3页：地图与干员 ===== */
-    /* 修改了地图卡片的样式，使其容纳图片 */
     .map-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -421,7 +420,7 @@
       background: linear-gradient(145deg, #0a121c, #071019);
       border: 1px solid #1e3a4b;
       border-radius: 1.8rem;
-      overflow: hidden; /* 让图片贴合圆角 */
+      overflow: hidden;
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
       position: relative;
       display: flex;
@@ -434,7 +433,6 @@
       box-shadow: 0 10px 30px -10px rgba(42, 255, 208, 0.2);
     }
 
-    /* 新增图片容器 */
     .map-image-wrapper {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -453,7 +451,6 @@
       transform: scale(1.05);
     }
 
-    /* 地图文字信息容器 */
     .map-content {
       padding: 1.5rem 1.6rem;
     }
@@ -1190,6 +1187,34 @@
       transition: opacity 0.3s;
     }
 
+    /* 连击文字特效 */
+    .combo-text {
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      font-size: 3rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 0 10px #ff7eb3, 0 0 20px #ff7eb3, 0 0 40px #ff7eb3;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    .combo-text.show {
+      animation: comboPop 0.8s ease-out forwards;
+    }
+
+    @keyframes comboPop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(-10deg); }
+      20% { opacity: 1; transform: translate(-50%, -50%) scale(1.2) rotate(5deg); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, -80%) scale(1) rotate(0deg); }
+    }
+
     .game-over {
       position: absolute;
       top: 0;
@@ -1411,6 +1436,7 @@
       .gallery-nav { width: 36px; height: 36px; font-size: 1rem; }
       .final-page h2, .game-page h2 { font-size: 1.8rem; }
       .game-btn { padding: 0.6rem 1.5rem; font-size: 1rem; }
+      .combo-text { font-size: 2rem; }
     }
   </style>
 </head>
@@ -1520,7 +1546,6 @@
           </div>
         </div>
         
-        <!-- 修改：增加了图片展示 -->
         <div class="map-grid">
           <div class="map-card">
             <div class="map-image-wrapper">
@@ -1648,6 +1673,9 @@
           <div class="game-container" id="gameContainer">
             <div class="game-ground"></div>
             <div class="game-score-board" id="gameScoreBoard">分数: 0</div>
+            <!-- 连击文字特效 -->
+            <div class="combo-text" id="comboText">疾风连击!</div>
+            
             <div class="game-tip" id="gameTip">按住下方按钮蓄力，松开跳跃</div>
             
             <!-- 游戏对象 -->
@@ -1889,7 +1917,7 @@
         }
       });
 
-      // ================= 第7页：跳一跳小游戏逻辑 =================
+      // ================= 第7页：跳一跳小游戏逻辑（含音效与连击） =================
       const gameContainer = document.getElementById('gameContainer');
       const player = document.getElementById('player');
       const gameScoreBoard = document.getElementById('gameScoreBoard');
@@ -1899,8 +1927,9 @@
       const restartBtn = document.getElementById('restartBtn');
       const gameTip = document.getElementById('gameTip');
       const obstaclesContainer = document.getElementById('obstaclesContainer');
+      const comboText = document.getElementById('comboText');
 
-      let gameState = 'ready'; // ready, playing, jumping, over
+      let gameState = 'ready'; 
       let score = 0;
       let isCharging = false;
       let chargeStartTime = 0;
@@ -1915,16 +1944,76 @@
       let playerY = 0; 
       let velocityY = 0;
       let playerWidth = 40;
-      let playerHeight = 40;
       
       let obstacles = []; 
       let speed = 6;
       let spawnTimer = 0;
+      
+      // 连击计数
+      let comboCount = 0;
+
+      // ===== Web Audio API 动态音效生成 =====
+      let audioCtx = null;
+      
+      function initAudio() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      // 播放跳跃音效（短促的滑音）
+      function playJumpSound(power) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.type = 'sine';
+        // 蓄力越久，初始音调越高
+        const startFreq = 400 + (power * 0.5);
+        const endFreq = startFreq + 200;
+        
+        osc.frequency.setValueAtTime(startFreq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + 0.1);
+        
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.15);
+      }
+
+      // 播放得分音效（清脆的叮）
+      function playScoreSound(isCombo = false) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.type = 'triangle';
+        // 连击时音调更高
+        osc.frequency.setValueAtTime(isCombo ? 1200 : 800, audioCtx.currentTime);
+        
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.2);
+      }
+      // ===========================================
 
       function resetGame() {
         cancelAnimationFrame(animationFrameId);
         gameState = 'ready';
         score = 0;
+        comboCount = 0;
         playerX = 100;
         playerY = 0;
         velocityY = 0;
@@ -1945,6 +2034,7 @@
         gameTip.textContent = '按住下方按钮蓄力，松开跳跃';
         jumpBtn.textContent = '按住蓄力';
         jumpBtn.classList.remove('pressing');
+        comboText.classList.remove('show');
         
         updateGameLoop();
       }
@@ -1952,6 +2042,8 @@
       function startCharge(e) {
         if (e) e.preventDefault();
         if (gameState === 'over' || gameState === 'jumping') return;
+        
+        initAudio(); // 用户交互时初始化音频
         
         if (gameState === 'ready') {
           gameState = 'playing';
@@ -1975,6 +2067,8 @@
         chargePower = holdTime;
         
         velocityY = chargePower * JUMP_MULTIPLIER;
+        
+        playJumpSound(chargePower); // 播放跳跃音效
         
         gameState = 'jumping';
         jumpBtn.textContent = '按住蓄力';
@@ -2027,10 +2121,22 @@
               }
             }
             
+            // 成功跨过障碍物
             if (obs.x < -50 && !obs.passed) {
               obs.passed = true;
               score += 7; 
+              comboCount++; // 连击累加
+              
               gameScoreBoard.textContent = `分数: ${score}`;
+              playScoreSound(comboCount >= 3); // 播放得分音效
+              
+              // 连击特效触发
+              if (comboCount > 0 && comboCount % 3 === 0) {
+                comboText.textContent = `⚡ 疾风连击 x${comboCount}！`;
+                comboText.classList.remove('show');
+                void comboText.offsetWidth; // 触发重绘
+                comboText.classList.add('show');
+              }
             }
             
             if (obs.x < -100) {
@@ -2072,6 +2178,7 @@
 
       function gameOver() {
         gameState = 'over';
+        comboCount = 0; // 重置连击
         player.style.background = '#555';
         player.style.boxShadow = 'none';
         finalScoreSpan.textContent = score;
